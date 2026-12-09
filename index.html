@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JION COMMON SERVICE CENTRE</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        header { background: linear-gradient(135deg, #0056b3, #0088cc); color: white; text-align: center; padding: 25px 15px; }
+        header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        header p { margin: 5px 0; font-size: 14px; }
+        .contact-bar { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 13px; }
+        .contact-bar a { color: #ffeb3b; text-decoration: none; font-weight: bold; }
+        .nav-tabs { display: flex; justify-content: center; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav-tabs button { padding: 14px 18px; border: none; background: none; font-size: 15px; font-weight: bold; cursor: pointer; color: #555; border-bottom: 3px solid transparent; }
+        .nav-tabs button.active { color: #0056b3; border-bottom: 3px solid #0056b3; }
+        .container { max-width: 600px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .section { display: none; }
+        .section.active { display: block; }
+        label { display: block; margin-top: 14px; font-weight: 600; font-size: 14px; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; box-sizing: border-box; }
+        button.submit-btn { width: 100%; padding: 12px; margin-top: 20px; background-color: #0056b3; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .qr-box { display: none; text-align: center; background: #f9f9f9; padding: 15px; margin-top: 15px; border: 1px dashed #0056b3; border-radius: 8px; }
+        .success-box { display: none; background: #e8f5e9; border: 1px solid #4caf50; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center; }
+        .whatsapp-btn { display: inline-block; margin-top: 12px; padding: 10px 18px; background: #25d366; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        .card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-top: 15px; background: #fafafa; }
+        .status-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; background: #ffe082; color: #333; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>Citizen Online Service Desk</div>
+    <h1>JION COMMON SERVICE CENTRE</h1>
+    <p>ఇంటి నుండే మీ అన్ని ఆన్లైన్ సర్వీసుల కోసం రిక్వెస్ట్ పంపండి</p>
+    <div class="contact-bar">
+        <span>📞 Call: <a href="tel:+919441203079">+91 9441203079</a></span>
+        <span>💬 <a href="https://wa.me" target="_blank">WhatsApp Chat</a></span>
+        <span>📧 Email: <a href="mailto:jionnetservices@gmail.com">jionnetservices@gmail.com</a></span>
+        <span>📍 మెయిన్ రోడ్, YANAM</span>
+    </div>
+</header>
+
+<div class="nav-tabs">
+    <button type="button" id="btn-request" class="active" onclick="openTab('requestTab', 'btn-request')">సర్వీస్ రిక్వెస్ట్</button>
+    <button type="button" id="btn-status" onclick="openTab('statusTab', 'btn-status')">స్టేటస్ ట్రాక్</button>
+    <button type="button" id="btn-admin" onclick="openTab('adminTab', 'btn-admin')">అడ్మిన్</button>
+</div>
+
+<div class="container">
+    <div id="requestTab" class="section active">
+        <h2>ఆన్లైన్ సర్వీస్ రిక్వెస్ట్ ఫామ్</h2>
+        <form id="serviceForm" onsubmit="submitRequest(event)">
+            <label>కస్టమర్ పూర్తి పేరు *</label>
+            <input type="text" id="custName" placeholder="మీ పూర్తి పేరు రాయండి" required>
+
+            <label>మొబైల్ / WhatsApp నంబర్ *</label>
+            <input type="tel" id="custMobile" placeholder="10 అంకెల మొబైల్ నంబర్" required>
+
+            <label>ఈమెయిల్ ఐడీ (Email)</label>
+            <input type="email" id="custEmail" placeholder="ఉదా: name@gmail.com">
+
+            <label>కావాల్సిన సర్వీస్ ఎంచుకోండి *</label>
+            <select id="serviceType" required>
+                <option value="">-- సర్వీస్ ఎంచుకోండి --</option>
+                <option>PAN Card (కొత్తది / మార్పులు)</option>
+                <option>Passport (పాస్పోర్ట్)</option>
+                <option>MeeSeva సర్టిఫికెట్లు (Caste, Income, Residence)</option>
+                <option>Udyam (MSME) సర్టిఫికెట్</option>
+                <option>Labour Certificate (లేబర్ కార్డ్)</option>
+                <option>Rice Card (రైస్ కార్డ్ సేవలు)</option>
+                <option>RC / Driving Licence (RTA సేవలు)</option>
+                <option>Online Job Applications (ఉద్యోగ దరఖాస్తులు)</option>
+                <option>ఇతర ఆన్లైన్ సేవలు</option>
+            </select>
+
+            <label>అదనపు వివరాలు / నోట్స్ *</label>
+            <textarea id="custNotes" rows="3" placeholder="మీకు కావాల్సిన వివరాలు రాయండి..." required></textarea>
+
+            <label>పేమెంట్ ఆప్షన్ ఎంచుకోండి *</label>
+            <select id="paymentOption" onchange="toggleQR()" required>
+                <option value="Pay Later">Pay Later (పని పూర్తయిన తర్వాత చెల్లిస్తాను)</option>
+                <option value="UPI / QR Payment">UPI / QR Payment (ఇప్పుడే స్కాన్ చేసి చెల్లిస్తాను)</option>
+            </select>
+
+            <div id="qrBox" class="qr-box">
+                <p><strong>కింది UPI ID కి పేమెంట్ చేయండి</strong></p>
+                <p style="font-size: 18px; color: #0056b3;">UPI ID: <strong>9885775299@ybl</strong></p>
+                <small>పేమెంట్ చేశాక స్క్రీన్‌షాట్ WhatsApp లో పంపండి.</small>
+            </div>
+
+            <button type="submit" class="submit-btn">రిక్వెస్ట్ సబ్మిట్ చేయండి</button>
+        </form>
+
+        <div id="successBox" class="success-box">
+            <h3>✅ మీ రిక్వెస్ట్ విజయవంతంగా నమోదైంది!</h3>
+            <p>మీ Request ID: <strong id="generatedId" style="font-size: 20px; color: #0056b3;"></strong></p>
+            <p>స్టేటస్ తెలుసుకోవడానికి ఈ ID ని భద్రపరుచుకోండి.</p>
+            <a id="waShareLink" href="#" target="_blank" class="whatsapp-btn">📲 వివరాలు & డాక్యుమెంట్లు WhatsApp లో పంపండి</a>
+        </div>
+    </div>
+
+    <div id="statusTab" class="section">
+        <h2>మీ రిక్వెస్ట్ స్టేటస్ తెలుసుకోండి</h2>
+        <input type="text" id="searchQuery" placeholder="Request ID (ఉదా: SRV-1001) లేదా మొబైల్ నంబర్ ఎంటర్ చేయండి">
+        <button type="button" class="submit-btn" onclick="checkStatus()">స్టేటస్ చెక్ చేయండి</button>
+        <div id="statusResult"></div>
+    </div>
+
+    <div id="adminTab" class="section">
+        <h2>అడ్మిన్ లాగిన్ (Owner Only)</h2>
+        <div id="loginBox">
+            <input type="password" id="adminPin" placeholder="అడ్మిన్ PIN ఎంటర్ చేయండి (Default: 1234)">
+            <button type="button" class="submit-btn" onclick="adminLogin()">లాగిన్</button>
+        </div>
+        <div id="adminPanel" style="display:none;">
+            <h3>కస్టమర్ రిక్వెస్ట్ల జాబితా</h3>
+            <div id="requestsList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const OWNER_WHATSAPP = "919441203079";
+
+    function openTab(tabId, btnId) {
+        var sections = document.getElementsByClassName('section');
+        for (var i = 0; i < sections.length; i++) {
+            sections[i].classList.remove('active');
+        }
+        var buttons = document.querySelectorAll('.nav-tabs button');
+        for (var j = 0; j < buttons.length; j++) {
+            buttons[j].classList.remove('active');
+        }
+        document.getElementById(tabId).classList.add('active');
+        document.getElementById(btnId).classList.add('active');
+    }
+
+    function toggleQR() {
+        var opt = document.getElementById('paymentOption').value;
+        document.getElementById('qrBox').style.display = (opt === 'UPI / QR Payment') ? 'block' : 'none';
+    }
+
+    function submitRequest(e) {
+        e.preventDefault();
+        var requests = [];
+        try { requests = JSON.parse(localStorage.getItem('serviceRequests') || '[]'); } catch(err) {}
+        var reqId = 'SRV-' + (1001 + requests.length);
+
+        var newReq = {
+            id: reqId,
+            name: document.getElementById('custName').value,
+            mobile: document.getElementById('custMobile').value,
+            email: document.getElementById('custEmail').value || 'ఇవ్వలేదు',
+            service: document.getElementById('serviceType').value,
+            notes: document.getElementById('custNotes').value,
+            payment: document.getElementById('paymentOption').value,
+            status: 'Pending (పెండింగ్‌లో ఉంది)',
+            date: new Date().toLocaleDateString('te-IN')
+        };
+
+        requests.push(newReq);
+        try { localStorage.setItem('serviceRequests', JSON.stringify(requests)); } catch(err) {}
+
+        document.getElementById('generatedId').innerText = reqId;
+        var msg = "నమస్కారం JION CSC! నా సర్వీస్ రిక్వెస్ట్ వివరాలు:%0A*ID:* " + reqId + "%0A*పేరు:* " + newReq.name + "%0A*మొబైల్:* " + newReq.mobile + "%0A*Email:* " + newReq.email + "%0A*సర్వీస్:* " + newReq.service + "%0A*వివరాలు:* " + newReq.notes;
+        document.getElementById('waShareLink').href = "https://wa.me" + OWNER_WHATSAPP + "?text=" + msg;
+
+        document.getElementById('successBox').style.display = 'block';
+        document.getElementById('serviceForm').reset();
+        toggleQR();
+    }
+
+    function checkStatus() {
+        var q = document.getElementById('searchQuery').value.trim().toLowerCase();
+        var requests = [];
+        try { requests = JSON.parse(localStorage.getItem('serviceRequests') || '[]'); } catch(err) {}
+        var matches = requests.filter(function(r) { return r.id.toLowerCase() === q || r.mobile === q; });
+        var resDiv = document.getElementById('statusResult');
+
+        if (matches.length === 0) {
